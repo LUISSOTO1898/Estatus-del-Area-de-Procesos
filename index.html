@@ -80,6 +80,10 @@
         .cisterna-status-select { font-size: 0.96rem !important; font-weight: 900 !important; min-height: 68px !important; height: auto !important; line-height: 1.25 !important; padding: 0.45rem 0.4rem !important; text-align: center !important; text-align-last: center; text-overflow: clip; overflow: visible !important; white-space: normal !important; word-break: break-word !important; width: 100%; color: #020617 !important; border-radius: 0.6rem; }
         body.capturing-mode .cisterna-status-select { font-size: 0.96rem !important; min-height: 68px !important; height: auto !important; line-height: 1.25 !important; padding: 0.45rem 0.4rem !important; white-space: normal !important; word-break: break-word !important; }
         .hmi-select { color: #7c2d12; font-weight: 900 !important; font-size: 1.22rem !important; text-align: center !important; text-align-last: center; min-height: 76px !important; height: auto !important; }
+        .hmi-select option { background-color: #ffffff; color: #020617; font-weight: 900 !important; }
+        .linea-header-select { background-color: #1e293b; color: #ffffff; }
+        .linea-header-select:focus { background-color: #1e293b !important; color: #ffffff !important; border-color: #fb923c !important; }
+        .linea-header-select option { background-color: #ffffff !important; color: #020617 !important; font-weight: 900 !important; }
         .hmi-input:focus, .hmi-select:focus { border-color: #ea580c; box-shadow: 0 0 10px rgba(234, 88, 12, 0.4); background-color: #fff7ed; }
 
         .status-badge-container { min-height: 96px !important; height: auto !important; border-width: 2.5px; border-radius: 0.85rem; padding: 0.6rem 0.75rem; display: flex; align-items: center; justify-content: flex-start; gap: 0.6rem; width: 100%; margin-bottom: 0.5rem; overflow: visible !important; white-space: normal !important; }
@@ -98,7 +102,7 @@
         .si-subcard { background-color: #ffffff; border: 2.5px solid #cbd5e1; border-radius: 1rem; padding: 1rem; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); }
         .si-input { background-color: #ffffff; border: 2.5px solid #475569; color: #020617; font-family: 'Share Tech Mono', monospace, sans-serif; border-radius: 0.65rem; padding: 0.45rem 0.75rem; font-size: 1.12rem !important; outline: none; text-align: center; }
         .si-input:focus { border-color: #ea580c; box-shadow: 0 0 10px rgba(234, 88, 12, 0.35); background-color: #fff7ed; }
-        .si-select { background-color: #ffffff; border: 2.5px solid #475569; color: #7c2d12; font-family: 'Share Tech Mono', monospace, sans-serif; border-radius: 0.65rem; padding: 0.4rem 0.65rem; min-height: 50px !important; font-size: 1.05rem !important; outline: none; text-align: center; text-align-last: center; }
+        .si-select { background-color: #ffffff; border: 2.5px solid #475569; color: #7c2d12; font-family: 'Share Tech Mono', monospace, sans-serif; border-radius: 0.65rem; padding: 0.65rem 0.7rem !important; min-height: 76px !important; height: auto !important; line-height: 1.35 !important; font-size: 0.95rem !important; outline: none; text-align: center; text-align-last: center; white-space: normal !important; word-break: break-word !important; overflow: visible !important; }
         .si-select:focus { border-color: #ea580c; box-shadow: 0 0 10px rgba(234, 88, 12, 0.35); background-color: #fff7ed; }
 
         /* TARJETA EQUIPOS ENVASADO */
@@ -146,20 +150,24 @@
         }
         body.capturing-mode #parte-3-container .pkg-card,
         body.capturing-mode #parte-3-container .si-subcard,
-        body.capturing-mode #parte-3-container .si-panel {
+        body.capturing-mode #parte-3-container .si-panel,
+        body.capturing-mode #parte-3-container [id$="-area-wrap"] {
             overflow: visible !important;
             height: auto !important;
+            min-height: 0 !important;
             min-width: 0 !important;
         }
         body.capturing-mode #parte-3-container select.pkg-select,
         body.capturing-mode #parte-3-container select.si-select {
-            font-size: 0.94rem !important;
-            line-height: 1.25 !important;
-            min-height: 68px !important;
+            font-size: 0.92rem !important;
+            line-height: 1.35 !important;
+            min-height: 86px !important;
             height: auto !important;
-            padding: 0.4rem 0.45rem !important;
+            padding: 0.65rem 0.6rem !important;
             white-space: normal !important;
             word-break: break-word !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
             width: 100% !important;
             box-sizing: border-box !important;
         }
@@ -234,6 +242,8 @@
         body.dark-theme .status-badge-text.text-purple-900 { color: #f0abfc !important; }
         body.dark-theme .status-badge-container.bg-blue-50 { background-color: rgba(30, 58, 138, 0.35) !important; border-color: #2563eb !important; }
         body.dark-theme .status-badge-text.text-blue-900 { color: #93c5fd !important; }
+        body.dark-theme .status-badge-container.bg-cyan-50 { background-color: rgba(22, 78, 99, 0.35) !important; border-color: #0891b2 !important; }
+        body.dark-theme .status-badge-text.text-cyan-900 { color: #67e8f9 !important; }
         body.dark-theme .status-badge-container.bg-slate-100 { background-color: rgba(30, 41, 59, 0.5) !important; border-color: #475569 !important; }
         body.dark-theme .status-badge-text.text-slate-900 { color: #cbd5e1 !important; }
     </style>
@@ -1148,18 +1158,78 @@
 
                 <!-- LÍNEA 1 -->
                 <div class="space-y-2.5">
-                    <div class="flex items-center justify-between bg-slate-900 text-white px-4 py-2 rounded-xl border-2 border-orange-500">
-                        <span class="font-digital text-base text-orange-400 tracking-wider">LÍNEA 1 DE ENVASADO</span>
-                        <span class="text-xs font-mono text-slate-300">SECUENCIA: A3/FLEX ➔ HELIX ➔ CAP 30 ➔ CBP 32</span>
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-xl border-2 border-orange-500">
+                        <span class="font-digital text-base text-orange-400 tracking-wider shrink-0">LÍNEA 1 DE ENVASADO</span>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-black text-orange-300 whitespace-nowrap">ESTADO:</span>
+                                <select id="l1-linea-estado" class="hmi-select linea-header-select !min-h-[38px] !py-1 !px-2.5 !text-xs bg-slate-800 border-2 border-orange-400 text-white rounded-lg font-black" onchange="programarAutoGuardado();">
+                                    <option value="EN PRODUCCIÓN" selected>EN PRODUCCIÓN</option>
+                                    <option value="EN ESPERA DE INICIO DE PRODUCCIÓN">EN ESPERA DE INICIO DE PRODUCCIÓN</option>
+                                    <option value="EN ESPERA DE NIVEL DE ALSAFE">EN ESPERA DE NIVEL DE ALSAFE</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-black text-orange-300 whitespace-nowrap">PRODUCTO:</span>
+                                <select id="l1-linea-producto" class="hmi-select linea-header-select !min-h-[38px] !py-1 !px-2.5 !text-xs bg-slate-800 border-2 border-orange-400 text-white rounded-lg font-black" onchange="programarAutoGuardado();">
+                                <option value="LECHE COMPLETA">LECHE COMPLETA</option>
+                                <option value="LECHE DESCREMADA">LECHE DESCREMADA</option>
+                                <option value="LECHE BARISTA">LECHE BARISTA</option>
+                                <option value="LECHE DESCREMADA PARA DESLACTOSADA">LECHE DESCREMADA PARA DESLACTOSADA</option>
+                                <option value="NECTAR DE DURAZNO">NECTAR DE DURAZNO</option>
+                                <option value="NECTAR DE PERA">NECTAR DE PERA</option>
+                                <option value="TE DE DURAZNO">TE DE DURAZNO</option>
+                                <option value="NECTAR DE MANZANA">NECTAR DE MANZANA</option>
+                                <option value="NARANJADA">NARANJADA</option>
+                                <option value="NECTAR DE PERA LIGHT">NECTAR DE PERA LIGHT</option>
+                                <option value="NECTAR DE MANZANA LIGHT">NECTAR DE MANZANA LIGHT</option>
+                                <option value="NECTAR DE DURAZNO LIGHT">NECTAR DE DURAZNO LIGHT</option>
+                                <option value="NECTAR DE PIÑA LIGHT">NECTAR DE PIÑA LIGHT</option>
+                                <option value="NARANJADA LIGHT">NARANJADA LIGHT</option>
+                                <option value="TE DE LIMON">TE DE LIMON</option>
+                                <option value="TE DE FRUTOS ROJOS">TE DE FRUTOS ROJOS</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     <div id="linea1-envasado-grid" class="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch gap-2"></div>
                 </div>
 
                 <!-- LÍNEA 2 -->
                 <div class="space-y-2.5 pt-2">
-                    <div class="flex items-center justify-between bg-slate-900 text-white px-4 py-2 rounded-xl border-2 border-orange-500">
-                        <span class="font-digital text-base text-orange-400 tracking-wider">LÍNEA 2 DE ENVASADO</span>
-                        <span class="text-xs font-mono text-slate-300">SECUENCIA: A3/FLEX ➔ HELIX ➔ CAP 30 ➔ CBP 32</span>
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-xl border-2 border-orange-500">
+                        <span class="font-digital text-base text-orange-400 tracking-wider shrink-0">LÍNEA 2 DE ENVASADO</span>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-black text-orange-300 whitespace-nowrap">ESTADO:</span>
+                                <select id="l2-linea-estado" class="hmi-select linea-header-select !min-h-[38px] !py-1 !px-2.5 !text-xs bg-slate-800 border-2 border-orange-400 text-white rounded-lg font-black" onchange="programarAutoGuardado();">
+                                    <option value="EN PRODUCCIÓN" selected>EN PRODUCCIÓN</option>
+                                    <option value="EN ESPERA DE INICIO DE PRODUCCIÓN">EN ESPERA DE INICIO DE PRODUCCIÓN</option>
+                                    <option value="EN ESPERA DE NIVEL DE ALSAFE">EN ESPERA DE NIVEL DE ALSAFE</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-black text-orange-300 whitespace-nowrap">PRODUCTO:</span>
+                                <select id="l2-linea-producto" class="hmi-select linea-header-select !min-h-[38px] !py-1 !px-2.5 !text-xs bg-slate-800 border-2 border-orange-400 text-white rounded-lg font-black" onchange="programarAutoGuardado();">
+                                <option value="LECHE COMPLETA">LECHE COMPLETA</option>
+                                <option value="LECHE DESCREMADA">LECHE DESCREMADA</option>
+                                <option value="LECHE BARISTA">LECHE BARISTA</option>
+                                <option value="LECHE DESCREMADA PARA DESLACTOSADA">LECHE DESCREMADA PARA DESLACTOSADA</option>
+                                <option value="NECTAR DE DURAZNO">NECTAR DE DURAZNO</option>
+                                <option value="NECTAR DE PERA">NECTAR DE PERA</option>
+                                <option value="TE DE DURAZNO">TE DE DURAZNO</option>
+                                <option value="NECTAR DE MANZANA">NECTAR DE MANZANA</option>
+                                <option value="NARANJADA">NARANJADA</option>
+                                <option value="NECTAR DE PERA LIGHT">NECTAR DE PERA LIGHT</option>
+                                <option value="NECTAR DE MANZANA LIGHT">NECTAR DE MANZANA LIGHT</option>
+                                <option value="NECTAR DE DURAZNO LIGHT">NECTAR DE DURAZNO LIGHT</option>
+                                <option value="NECTAR DE PIÑA LIGHT">NECTAR DE PIÑA LIGHT</option>
+                                <option value="NARANJADA LIGHT">NARANJADA LIGHT</option>
+                                <option value="TE DE LIMON">TE DE LIMON</option>
+                                <option value="TE DE FRUTOS ROJOS">TE DE FRUTOS ROJOS</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     <div id="linea2-envasado-grid" class="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-stretch gap-2"></div>
                 </div>
@@ -1892,7 +1962,9 @@
             let tClass = 'text-slate-900';
             let icon = 'minus-circle';
 
-            if (v.includes('ESTERILIZ')) {
+            if (v.includes('ENFRIAMIENTO')) {
+                cClass = 'bg-cyan-50 border-cyan-300'; bClass = 'bg-cyan-600'; tClass = 'text-cyan-900'; icon = 'snowflake';
+            } else if (v.includes('ESTERILIZ')) {
                 cClass = 'bg-rose-50 border-rose-300'; bClass = 'bg-rose-600'; tClass = 'text-rose-900'; icon = 'flame';
             } else if (v.includes('POR CIP')) {
                 cClass = 'bg-amber-50 border-amber-300'; bClass = 'bg-amber-600'; tClass = 'text-amber-900'; icon = 'alert-triangle';
