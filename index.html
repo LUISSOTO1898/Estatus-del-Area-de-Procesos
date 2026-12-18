@@ -1962,7 +1962,9 @@
             let tClass = 'text-slate-900';
             let icon = 'minus-circle';
 
-            if (v.includes('ENFRIAMIENTO')) {
+            if (v.includes('CIRCULACION DE AGUA')) {
+                cClass = 'bg-cyan-50 border-cyan-300'; bClass = 'bg-cyan-600'; tClass = 'text-cyan-900'; icon = 'waves';
+            } else if (v.includes('ENFRIAMIENTO')) {
                 cClass = 'bg-cyan-50 border-cyan-300'; bClass = 'bg-cyan-600'; tClass = 'text-cyan-900'; icon = 'snowflake';
             } else if (v.includes('ESTERILIZ')) {
                 cClass = 'bg-rose-50 border-rose-300'; bClass = 'bg-rose-600'; tClass = 'text-rose-900'; icon = 'flame';
