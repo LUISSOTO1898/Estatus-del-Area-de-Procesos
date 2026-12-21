@@ -3861,8 +3861,9 @@
         }
 
         function eliminarLoteEficiencia(linea, id) {
-            lotesEficiencia[linea] = lotesEficiencia[linea].filter(l => l.id !== id);
-            if (loteSeleccionadoGrafico[linea] === id) {
+            const idStr = String(id ?? '');
+            lotesEficiencia[linea] = (lotesEficiencia[linea] || []).filter(l => String(l.id ?? '') !== idStr);
+            if (String(loteSeleccionadoGrafico[linea] ?? '') === idStr) {
                 const last = lotesEficiencia[linea][lotesEficiencia[linea].length - 1];
                 loteSeleccionadoGrafico[linea] = last ? last.id : null;
             }
