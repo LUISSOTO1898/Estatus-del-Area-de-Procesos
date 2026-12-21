@@ -2304,7 +2304,7 @@
         const db = firebase.firestore();
 
         // --- RELOJ EN VIVO ---
-        function actualizarReloj() {
+        function actualizarRelojGlobal() {
             const ahora = new Date();
             const hora = ahora.toTimeString().split(' ')[0];
             const fecha = ahora.toLocaleDateString('es-VE', {
@@ -3530,11 +3530,21 @@
         }
 
         function actualizarReloj() {
+            if (typeof actualizarRelojGlobal === 'function') {
+                actualizarRelojGlobal();
+                return;
+            }
             const ahora = new Date();
             const hora = ahora.toTimeString().split(' ')[0];
             const fecha = ahora.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            ['live-clock', 'header-clock-copy-5'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = hora; });
-            ['live-date', 'header-date-copy-5'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = fecha; });
+            ['live-clock', 'header-clock-copy', 'header-clock-copy-2', 'header-clock-copy-3', 'header-clock-copy-4', 'header-clock-copy-5'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = hora;
+            });
+            ['live-date', 'header-date-copy', 'header-date-copy-2', 'header-date-copy-3', 'header-date-copy-4', 'header-date-copy-5'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = fecha;
+            });
         }
 
         function normalizarEquipoParada(eq) {
@@ -4258,8 +4268,7 @@
             renderCisternas();
             renderLineasEnvasado();
             renderDerivadosLacteos();
-            const efFechaEl = document.getElementById('ef-fecha');
-            if (efFechaEl && !efFechaEl.value) efFechaEl.value = new Date().toISOString().split('T')[0];
+            // ef-fecha inicializado por línea (ef-1-fecha / ef-2-fecha)
             [1, 2].forEach(l => {
                 if (typeof actualizarFlujoTeoricoEF === 'function') actualizarFlujoTeoricoEF(l);
                 if (typeof renderTablaEficiencia === 'function') renderTablaEficiencia(l);
